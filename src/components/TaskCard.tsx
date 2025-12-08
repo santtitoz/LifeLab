@@ -39,7 +39,8 @@ const statusLabelMap: Record<string, string> = {
   concluida: "Feito",
 };
 
-export default function TaskCard({ task, onPress }: { task: Task; onPress: (task: Task) => void }) {
+export default function TaskCard({ task, onUpdate, onDelete }: { task: Task; onUpdate: (task: Task) => Promise<void>; onDelete: (id: string) => Promise<void> }) {
+  const [isOpen, setIsOpen] = useState(false);
 
   const formatDate = (dateString: string | undefined) => {
     if (!dateString) return 'Data não disponível';
@@ -56,47 +57,83 @@ export default function TaskCard({ task, onPress }: { task: Task; onPress: (task
   };
 
   return (
-    <Card
-      isPressable
-      onPress={() => onPress(task)}
-      className="w-full bg-white border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-1 hover:border-gray-200 group"
-      radius="none"
-      classNames={{
-        base: "rounded-[24px]"
-      }}
+    <Popover
+      isOpen={isOpen}
+      onOpenChange={setIsOpen}
+      placement="right-start"
+      offset={10}
+      showArrow
+      backdrop="transparent"
     >
-      <CardHeader className="flex justify-between items-start pb-2 pt-5 px-5">
-        <div className="flex flex-col gap-1.5 max-w-[70%]">
-          <div className="flex items-center gap-2.5">
-            <div className={`w-2.5 h-2.5 rounded-full shadow-sm ring-2 ring-white ${statusDotMap[task.status] || "bg-gray-300"}`} />
-            <h4 className="text-lg font-bold leading-tight text-gray-900 tracking-tight group-hover:text-blue-600 transition-colors">{task.title}</h4>
-          </div>
-          <small className="text-gray-400 font-semibold text-xs pl-5 opacity-80">
-            {formatDate(task.createdAt)}
-          </small>
-        </div>
-        <Chip
-          color={statusColorMap[task.status] || "default"}
-          size="sm"
-          variant="flat"
-          className="uppercase font-extrabold text-[10px] tracking-widest border-none"
-          radius="full"
+      <PopoverTrigger>
+        <Card
+          isPressable
+          className="w-full bg-white border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-1 hover:border-gray-200 group text-left"
+          radius="none"
           classNames={{
-            base: "h-7",
-            content: "px-3"
+            base: "rounded-[24px]"
           }}
         >
-          {statusLabelMap[task.status] || task.status}
-        </Chip>
-      </CardHeader>
+          <CardHeader className="flex justify-between items-start pb-2 pt-5 px-5">
+            <div className="flex flex-col gap-1.5 max-w-[70%]">
+              <div className="flex items-center gap-2.5">
+                <div className={`w-2.5 h-2.5 rounded-full shadow-sm ring-2 ring-white ${statusDotMap[task.status] || "bg-gray-300"}`} />
+                <h4 className="text-lg font-bold leading-tight text-gray-900 tracking-tight group-hover:text-blue-600 transition-colors line-clamp-2">{task.title}</h4>
+              </div>
+              <small className="text-gray-400 font-semibold text-xs pl-5 opacity-80">
+                {formatDate(task.createdAt)}
+              </small>
+            </div>
+            <Chip
+              color={statusColorMap[task.status] || "default"}
+              size="sm"
+              variant="flat"
+              className="uppercase font-extrabold text-[10px] tracking-widest border-none shrink-0"
+              radius="full"
+              classNames={{
+                base: "h-7",
+                content: "px-3"
+              }}
+            >
+              {statusLabelMap[task.status] || task.status}
+            </Chip>
+          </CardHeader>
 
-      <CardBody className="px-5 py-3 text-gray-500 min-h-[70px]">
-        <p className="line-clamp-3 text-sm leading-relaxed font-medium text-gray-400 group-hover:text-gray-600 transition-colors">
-          {task.description || "Nenhuma descrição fornecida."}
-        </p>
-      </CardBody>
+          <CardBody className="px-5 py-3 text-gray-500 min-h-[70px]">
+            <p className="line-clamp-3 text-sm leading-relaxed font-medium text-gray-400 group-hover:text-gray-600 transition-colors">
+              {task.description || "Nenhuma descrição fornecida."}
+            </p>
+          </CardBody>
 
-      <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-gray-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-    </Card>
+          <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-gray-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+        </Card>
+      </PopoverTrigger>
+      <PopoverContent className="w-[380px] p-0 bg-white border border-gray-100 shadow-2xl rounded-[2rem] z-[50]">
+        <div className="w-full relative">
+          {/* Botão de Excluir Flutuante no Topo */}
+          <div className="absolute top-4 right-4 z-20">
+            <Button
+              isIconOnly
+              size="sm"
+              variant="light"
+              color="danger"
+              className="opacity-50 hover:opacity-100 transition-opacity"
+              onPress={() => onDelete(task._id!)}
+            >
+              <FiTrash2 size={16} />
+            </Button>
+          </div>
+
+          <TaskForm
+            initialData={task}
+            onSave={async (updatedTask) => {
+              await onUpdate(updatedTask);
+              setIsOpen(false);
+            }}
+            onCancel={() => setIsOpen(false)}
+          />
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }

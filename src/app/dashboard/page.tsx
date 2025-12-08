@@ -632,7 +632,8 @@ export default function Dashboard() {
                     <TaskCard
                       key={task._id}
                       task={task}
-                      onPress={openEditModal} // Agora abrimos o modal ao clicar
+                      onUpdate={handleSave}
+                      onDelete={handleDelete}
                     />
                   ))
                 ) : (
