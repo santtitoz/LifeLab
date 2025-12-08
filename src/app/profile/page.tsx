@@ -1,6 +1,6 @@
 export default async function ProfilePage() {
-  // Simula um carregamento infinito para demonstrar a mensagem de timeout no loading.tsx
-  await new Promise(() => { });
+  // Simula um delay de 2 segundos para testar o loading
+  await new Promise((resolve) => setTimeout(resolve, 2000));
 
   return (
     <div className="hidden">
