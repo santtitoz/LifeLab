@@ -51,4 +51,4 @@ Instruções para rodar o projeto localmente:
    Acesse http://localhost:3000
 
 ## Deploy
- Acesse https://link-da-vercel.com
+ Acesse [https://link-da-vercel.com](http://life-lab-c1ey.vercel.app/)
