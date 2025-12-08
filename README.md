@@ -51,4 +51,4 @@ Instruções para rodar o projeto localmente:
    Acesse http://localhost:3000
 
 ## Deploy
-[Acesse o projeto aqui](https://link-da-vercel.com)
+[Acesse o projeto aqui]([https://link-da-vercel.com](https://github.com/santtitoz/LifeLab))
