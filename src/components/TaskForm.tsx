@@ -11,11 +11,13 @@ import { useState, useEffect } from "react";
 // Usando React Icons como solicitado/instalado
 import { FiType, FiAlignLeft, FiActivity } from "react-icons/fi";
 
+type TaskStatus = 'pendente' | 'em_andamento' | 'concluida';
+
 type Task = {
   _id?: string;
   title: string;
   description: string;
-  status: string;
+  status: TaskStatus;
 };
 
 type TaskFormProps = {
@@ -28,7 +30,7 @@ type TaskFormProps = {
 export default function TaskForm({ onSave, onCancel, initialData, loading = false }: TaskFormProps) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [status, setStatus] = useState("pendente");
+  const [status, setStatus] = useState<TaskStatus>("pendente");
 
   useEffect(() => {
     if (initialData) {
@@ -99,7 +101,7 @@ export default function TaskForm({ onSave, onCancel, initialData, loading = fals
           <Tabs
             aria-label="Status da Tarefa"
             selectedKey={status}
-            onSelectionChange={(key) => setStatus(key as string)}
+            onSelectionChange={(key) => setStatus(key as TaskStatus)}
             fullWidth
             size="md"
             radius="full"

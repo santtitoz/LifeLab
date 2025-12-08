@@ -14,11 +14,13 @@ import {
 } from "@heroui/react";
 import { useState, useEffect } from "react";
 
+type TaskStatus = 'pendente' | 'em_andamento' | 'concluida';
+
 type Task = {
   _id?: string;
   title: string;
   description: string;
-  status: string;
+  status: TaskStatus;
 };
 
 type TaskModalProps = {
@@ -32,7 +34,7 @@ type TaskModalProps = {
 export default function TaskModal({ isOpen, onClose, onSave, onDelete, initialData, loading }: TaskModalProps & { onDelete?: (id: string) => Promise<void> }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [status, setStatus] = useState("pendente");
+  const [status, setStatus] = useState<TaskStatus>("pendente");
 
   useEffect(() => {
     if (initialData) {
@@ -117,7 +119,7 @@ export default function TaskModal({ isOpen, onClose, onSave, onDelete, initialDa
             <Select
               aria-label="Status da Tarefa"
               selectedKeys={[status]}
-              onChange={(e) => setStatus(e.target.value)}
+              onChange={(e) => setStatus(e.target.value as TaskStatus)}
               variant="bordered"
               classNames={{
                 trigger: "h-11 border-gray-200 hover:border-gray-400 focus-within:!border-gray-900 bg-transparent shadow-none transition-colors data-[open=true]:border-gray-900",

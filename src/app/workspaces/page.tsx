@@ -126,6 +126,24 @@ export default function WorkspacesPage() {
     router.push(`/dashboard?workspace=${encodeURIComponent(name)}`);
   };
 
+  const handleDeleteWorkspace = async (name: string) => {
+    if (!confirm(`Excluir workspace "${name}" e todas as suas tarefas?`)) return;
+    try {
+      const res = await fetch("/api/user/workspace", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name })
+      });
+      if (res.ok) {
+        // Refresh list
+        const remaining = workspaces.filter(w => w.name !== name);
+        setWorkspaces(remaining);
+      }
+    } catch (error) {
+      console.error("Erro ao deletar workspace:", error);
+    }
+  };
+
   const renderIcon = (iconName: string, size = 28, className = "") => {
     const found = ICONS.find(i => i.id === iconName) || ICONS[0];
     const IconComp = found.icon;

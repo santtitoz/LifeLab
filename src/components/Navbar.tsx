@@ -106,6 +106,7 @@ export default function Navbar() {
                 Dashboard
               </DropdownItem>
               <DropdownItem
+                key="account"
                 href="/profile"
                 startContent={<FiUser className="text-gray-500" size={18} />}
                 className="rounded-lg h-10 data-[hover=true]:bg-gray-100/80 font-medium text-gray-600"

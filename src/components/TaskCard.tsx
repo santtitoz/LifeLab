@@ -6,7 +6,7 @@ import { FiEdit, FiTrash2 } from 'react-icons/fi';
 import { useState } from "react";
 
 type Task = {
-  _id: string;
+  _id?: string;
   title: string;
   description: string;
   status: 'pendente' | 'em_andamento' | 'concluida';
